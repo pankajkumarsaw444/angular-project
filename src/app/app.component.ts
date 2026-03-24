@@ -6,26 +6,34 @@ import { ToastService } from './toast.service';
 @Component({
   selector: 'app-root',
   template: `
-    <div class="container">
+    <div class="container-fluid py-4">
       <app-toasts></app-toasts>
-      <header>
-        <h1>Customer Manager</h1>
-        <p class="subtitle">Create, view, update and delete customers</p>
+      <header class="mb-4">
+        <h1 class="display-4">Customer Manager</h1>
+        <p class="lead">Create, view, update and delete customers</p>
       </header>
 
-      <section class="main">
-        <div class="form-panel">
+      <section class="row">
+        <div class="col-md-4 mb-4">
           <app-customer-form [customer]="selected" (saved)="onSaved($event)" (cancel)="onCancel()"></app-customer-form>
         </div>
 
-        <div class="list-panel">
-          <div class="list-header">
-            <input placeholder="Search by email" [(ngModel)]="searchEmail" (keyup.enter)="search()" />
-            <button class="btn" (click)="search()">Search</button>
-            <button class="btn" (click)="loadAll()">Refresh</button>
+        <div class="col-md-8">
+          <div class="card">
+            <div class="card-header">
+              <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Customer List</h5>
+                <div class="d-flex gap-2">
+                  <input type="text" class="form-control form-control-sm" placeholder="Search by email" [(ngModel)]="searchEmail" (keyup.enter)="search()" style="width: 200px;" />
+                  <button class="btn btn-outline-secondary btn-sm" (click)="search()">Search</button>
+                  <button class="btn btn-outline-primary btn-sm" (click)="loadAll()">Refresh</button>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <app-customer-list [customers]="customers" (edit)="onEdit($event)" (delete)="onDelete($event)"></app-customer-list>
+            </div>
           </div>
-
-          <app-customer-list [customers]="customers" (edit)="onEdit($event)" (delete)="onDelete($event)"></app-customer-list>
         </div>
       </section>
     </div>

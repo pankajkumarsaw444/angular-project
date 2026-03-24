@@ -4,21 +4,18 @@ import { ToastService, Toast } from './toast.service';
 @Component({
   selector: 'app-toasts',
   template: `
-    <div class="toasts">
-      <div *ngFor="let t of toasts" class="toast" [ngClass]="t.level">
-        <div class="msg">{{ t.message }}</div>
-        <button class="close" (click)="remove(t.id)">&times;</button>
+    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+      <div *ngFor="let t of toasts" class="toast show" [ngClass]="getToastClass(t.level)" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-body d-flex justify-content-between align-items-center" [ngClass]="getToastClass(t.level)">
+          <span>{{ t.message }}</span>
+          <button type="button" class="btn-close" (click)="remove(t.id)"></button>
+        </div>
       </div>
     </div>
   `,
   styles: [`
-    .toasts { position: fixed; right: 16px; top: 16px; z-index: 9999; display:flex; flex-direction:column; gap:8px }
-    .toast { padding:10px 12px; border-radius:6px; color:#fff; min-width:200px; box-shadow:0 6px 18px rgba(0,0,0,0.08); display:flex; justify-content:space-between; align-items:center }
-    .toast.info { background:#3b82f6 }
-    .toast.success { background:#10b981 }
-    .toast.error { background:#ef4444 }
-    .toast.warning { background:#f59e0b }
-    .toast .close { background:transparent; border:0; color:rgba(255,255,255,0.9); font-size:18px; cursor:pointer }
+    .toast-container { gap: 0.5rem; }
+    .toast { min-width: 300px; }
   `]
 })
 export class ToastComponent implements OnInit {
@@ -28,4 +25,12 @@ export class ToastComponent implements OnInit {
     this.svc.changes$.subscribe(t => this.toasts = t);
   }
   remove(id: number) { this.svc.remove(id); }
+  getToastClass(level: string): string {
+    switch (level) {
+      case 'success': return 'alert alert-success';
+      case 'error': return 'alert alert-danger';
+      case 'warning': return 'alert alert-warning';
+      default: return 'alert alert-info';
+    }
+  }
 }

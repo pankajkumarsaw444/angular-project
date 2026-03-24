@@ -1,3 +1,6 @@
+/* Bootstrap CSS */
+@import '~bootstrap/dist/css/bootstrap.min.css';
+
 /* Minimal styles */
 body {
   margin: 0;

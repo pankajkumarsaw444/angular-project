@@ -4,47 +4,67 @@ import { Customer } from './customer';
 @Component({
   selector: 'app-customer-list',
   template: `
-    <div class="panel">
-      <div class="list-controls">
-        <label>Page size:
-          <select [(ngModel)]="pageSize" (change)="page=0; updateView()">
-            <option *ngFor="let s of [5,10,20,50]" [value]="s">{{s}}</option>
-          </select>
-        </label>
+    <div class="card">
+      <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">Customers</h5>
+          <div class="d-flex align-items-center gap-2">
+            <label for="pageSize" class="form-label mb-0">Page size:</label>
+            <select class="form-select form-select-sm" id="pageSize" [(ngModel)]="pageSize" (change)="page=0; updateView()">
+              <option *ngFor="let s of [5,10,20,50]" [value]="s">{{s}}</option>
+            </select>
+          </div>
+        </div>
       </div>
 
-      <table class="customers">
-        <thead>
-          <tr>
-            <th (click)="sort('id')">ID</th>
-            <th (click)="sort('name')">Name</th>
-            <th (click)="sort('emailId')">Email</th>
-            <th (click)="sort('income')">Income</th>
-            <th>PAN</th>
-            <th>Phone</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let c of view">
-            <td>{{c.id}}</td>
-            <td>{{c.name}}</td>
-            <td>{{c.emailId}}</td>
-            <td>{{c.income | number:'1.0-2'}}</td>
-            <td>{{c.panNumber}}</td>
-            <td>{{c.phoneNumber}}</td>
-            <td class="actions-col">
-              <button class="btn" (click)="edit.emit(c)">Edit</button>
-              <button class="btn danger" (click)="delete.emit(c.id)">Delete</button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-striped table-hover mb-0">
+            <thead class="table-dark">
+              <tr>
+                <th (click)="sort('id')" style="cursor: pointer;">ID</th>
+                <th (click)="sort('name')" style="cursor: pointer;">Name</th>
+                <th (click)="sort('emailId')" style="cursor: pointer;">Email</th>
+                <th (click)="sort('income')" style="cursor: pointer;">Income</th>
+                <th>PAN</th>
+                <th>Phone</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let c of view">
+                <td>{{c.id}}</td>
+                <td>{{c.name}}</td>
+                <td>{{c.emailId}}</td>
+                <td>{{c.income | number:'1.0-2'}}</td>
+                <td>{{c.panNumber}}</td>
+                <td>{{c.phoneNumber}}</td>
+                <td>
+                  <div class="btn-group btn-group-sm" role="group">
+                    <button class="btn btn-outline-primary" (click)="edit.emit(c)">Edit</button>
+                    <button class="btn btn-outline-danger" (click)="delete.emit(c.id)">Delete</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-      <div class="pager">
-        <button class="btn" (click)="prev()" [disabled]="page===0">Prev</button>
-        <span>Page {{page+1}} / {{pages}}</span>
-        <button class="btn" (click)="next()" [disabled]="page>=pages-1">Next</button>
+      <div class="card-footer">
+        <nav aria-label="Customer pagination">
+          <ul class="pagination justify-content-center mb-0">
+            <li class="page-item" [class.disabled]="page===0">
+              <button class="page-link" (click)="prev()" [disabled]="page===0">Previous</button>
+            </li>
+            <li class="page-item disabled">
+              <span class="page-link">Page {{page+1}} / {{pages}}</span>
+            </li>
+            <li class="page-item" [class.disabled]="page>=pages-1">
+              <button class="page-link" (click)="next()" [disabled]="page>=pages-1">Next</button>
+            </li>
+          </ul>
+        </nav>
       </div>
     </div>
   `,
